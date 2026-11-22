@@ -32,3 +32,6 @@ Change the bundle ID and App Group to your own values.
 
 ## Roadmap
 Apple Watch app, friend challenges and iCloud sync (needs a paid developer account).
+
+## License
+MIT, see [LICENSE](LICENSE).
