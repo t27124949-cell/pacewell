@@ -1,6 +1,7 @@
 import ActivityKit
 import WidgetKit
 import SwiftUI
+import AVFoundation
 
 private let paceGreen = Color(red: 0.25, green: 0.80, blue: 0.60)
 

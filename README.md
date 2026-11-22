@@ -12,18 +12,21 @@ A native iPhone step counter and walking companion built with SwiftUI.
 - AI morning tip and coaching
 
 ## Requirements
-- Xcode (recent), an iPhone, an Apple ID (a free Personal Team works)
-- Real device recommended: HealthKit, motion, GPS and Live Activities need it
+- A Mac with a recent Xcode, an iPhone, and an Apple ID (a free Personal Team works)
+- A real iPhone: HealthKit, motion, GPS and Live Activities don't work fully in the simulator
 
-## Setup
-1. Create a new iOS App project in Xcode named Pacewell and add all `.swift` files from this folder.
-2. Add a Widget Extension target named `PacewellWidget` and add the files in `PacewellWidget/`.
-3. Give `WalkShared.swift` target membership in both the app and the widget extension.
-4. Capabilities: HealthKit, App Groups (`group.com.avwenagha.stepcounter`), Background Modes (Audio, Location updates).
-5. Info keys: Health Share and Update usage descriptions, Motion usage, Location When In Use, Supports Live Activities = YES.
-6. Choose your iPhone as the run destination and press Run.
+## Quick start (new Mac)
+1. Download or clone this repo and open `Untitled Project.xcodeproj` in Xcode.
+2. For both targets (Pacewell and PacewellWidgetExtension), open Signing & Capabilities and choose your own Team.
+3. Change the bundle IDs to your own, e.g. `com.yourname.pacewell` and `com.yourname.pacewell.PacewellWidget`.
+4. Change the App Group (`group.com.avwenagha.stepcounter`) to your own in both entitlements files, and in `WalkShared.swift` (`SharedStore.group`).
+5. If your iPhone runs an older iOS than the project's deployment target (27.2), lower it in Build Settings.
+6. Plug in your iPhone, pick it as the run destination, and press Run. Trust the developer on the phone under Settings > General > VPN & Device Management.
 
-Change the bundle ID and App Group to your own values.
+## Keep it installed (free account)
+Free Apple ID builds expire after 7 days. `scripts/pacewell-refresh.sh` rebuilds and reinstalls over Wi-Fi when run
+(for example from a launchd job every few hours; it only acts if the last install is over 2 days old).
+Set `PACEWELL_UDID` (find it with `xcrun devicectl list devices`) and `PACEWELL_PROJECT`, or edit the top of the script.
 
 ## Notes
 - Free Apple ID builds expire after 7 days; reinstall from Xcode to renew.
